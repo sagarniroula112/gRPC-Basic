@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.learn.grpcs";
+option java_outer_classname = "UserProto";
+
+service UserService {
+
+  // Unary
+  rpc GreetUser (UserRequest) returns (UserResponse);
+
+  // Server Streaming
+  rpc GreetUserStream (UserRequest) returns (stream UserResponse);
+
+  // Client Streaming
+  rpc GreetUsers (stream UserRequest) returns (UserResponse);
+
+  // Bi-directional Streaming
+  rpc Chat (stream UserRequest) returns (stream UserResponse);
+}
+
+message UserRequest {
+  string name = 1;
+}
+
+message UserResponse {
+  string message = 1;
+}
